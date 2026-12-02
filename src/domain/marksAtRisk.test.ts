@@ -63,7 +63,12 @@ describe("computeMarksAtRisk", () => {
   });
 
   it("returns near-max risk for urgent high-weight tasks with unmastered material", () => {
-    const exam = { ...baseTask, weightPct: 40, dueAt: "2026-12-04T08:00:00Z", type: "exam" as const };
+    const exam = {
+      ...baseTask,
+      weightPct: 40,
+      dueAt: "2026-12-04T08:00:00Z",
+      type: "exam" as const,
+    };
     const result = computeMarksAtRisk(exam, [card("s1", 0.2, "c1"), card("s1", 0.3, "c2")], NOW);
     expect(result.marksAtRisk).toBeGreaterThanOrEqual(25);
     expect(result.marksAtRisk).toBeLessThanOrEqual(40);

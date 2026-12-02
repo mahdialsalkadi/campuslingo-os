@@ -2,7 +2,7 @@ import {
   createEmptyCard,
   fsrs,
   generatorParameters,
-  Rating,
+  Grades,
   State,
   type Card,
   type Grade,
@@ -10,9 +10,16 @@ import {
 } from "ts-fsrs";
 import type { FsrsCardRecord } from "./contracts";
 
-export type ReviewRating = Extract<Grade, Rating.Again | Rating.Hard | Rating.Good | Rating.Easy>;
+export type ReviewRating = "again" | "hard" | "good" | "easy";
 
 const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
+
+const RATING_VALUE: Record<ReviewRating, Grade> = {
+  again: Grades[0] as Grade,
+  hard: Grades[1] as Grade,
+  good: Grades[2] as Grade,
+  easy: Grades[3] as Grade,
+};
 
 export function createNewCard(input: {
   id: string;
@@ -54,17 +61,11 @@ export function currentRetrievability(card: FsrsCardRecord, now: Date): number {
   return Number.isNaN(pct) ? 0 : Math.min(1, Math.max(0, pct / 100));
 }
 
-const RATING_BY_NAME: Record<ReviewRating, Rating> = {
-  again: Rating.Again,
-  hard: Rating.Hard,
-  good: Rating.Good,
-  easy: Rating.Easy,
-};
-
 export function reviewCard(card: FsrsCardRecord, rating: ReviewRating, now: Date): FsrsCardRecord {
-  const grade = RATING_BY_NAME[rating];
-  const log: RecordLog = scheduler.repeat(toSchedulable(card), now, grade);
-  const next = log[grade].card;
+  const grade = RATING_VALUE[rating];
+  const preview: RecordLog = scheduler.repeat(toSchedulable(card), now);
+  const item = preview[grade];
+  const next = item.card;
   return {
     ...card,
     stability: next.stability,

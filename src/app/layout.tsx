@@ -4,7 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CampusLingo OS — Student Study OS",
-  description: "Unified UTM e-Learning sync, Co-op Slide Studio, Voice FSRS Raid, and Assignment Coach.",
+  description:
+    "Unified UTM e-Learning sync, Co-op Slide Studio, Voice FSRS Raid, and Assignment Coach.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

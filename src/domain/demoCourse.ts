@@ -86,25 +86,69 @@ export function buildDemoCourse(): DemoCourseData {
   ];
 
   const cardSeeds: Array<[number, string, string, number, number, number]> = [
-    [1, "What is supervised learning?", "Learning from labelled input-output pairs to predict outputs for new inputs.", 1.1, 6.2, 0.38],
-    [2, "Why use L2 regularisation?", "It penalises large weights to shrink the model and reduce overfitting.", 0.9, 7.0, 0.31],
-    [3, "Define overfitting.", "Low error on training data but high error on unseen validation data.", 1.4, 5.8, 0.42],
-    [4, "How is recall computed?", "Recall = TP / (TP + FN): fraction of actual positives that are found.", 5.5, 4.6, 0.86],
-    [4, "What does F1 score measure?", "Harmonic mean of precision and recall, balancing both metrics.", 4.8, 4.9, 0.81],
-    [5, "What does a learning rate control?", "The step size of gradient descent weight updates during training.", 6.5, 4.3, 0.9],
+    [
+      1,
+      "What is supervised learning?",
+      "Learning from labelled input-output pairs to predict outputs for new inputs.",
+      1.1,
+      6.2,
+      0.38,
+    ],
+    [
+      2,
+      "Why use L2 regularisation?",
+      "It penalises large weights to shrink the model and reduce overfitting.",
+      0.9,
+      7.0,
+      0.31,
+    ],
+    [
+      3,
+      "Define overfitting.",
+      "Low error on training data but high error on unseen validation data.",
+      1.4,
+      5.8,
+      0.42,
+    ],
+    [
+      4,
+      "How is recall computed?",
+      "Recall = TP / (TP + FN): fraction of actual positives that are found.",
+      5.5,
+      4.6,
+      0.86,
+    ],
+    [
+      4,
+      "What does F1 score measure?",
+      "Harmonic mean of precision and recall, balancing both metrics.",
+      4.8,
+      4.9,
+      0.81,
+    ],
+    [
+      5,
+      "What does a learning rate control?",
+      "The step size of gradient descent weight updates during training.",
+      6.5,
+      4.3,
+      0.9,
+    ],
   ];
 
-  const cards: FsrsCardRecord[] = cardSeeds.map(([page, prompt, referenceAnswer, stability, difficulty, retrievability], i) => ({
-    id: `demo-card-${i + 1}`,
-    slideId: "demo-ml",
-    page,
-    prompt,
-    referenceAnswer,
-    stability,
-    difficulty,
-    retrievability,
-    dueAt: atDayOffset(retrievability > 0.7 ? 3 : -1, 12),
-  }));
+  const cards: FsrsCardRecord[] = cardSeeds.map(
+    ([page, prompt, referenceAnswer, stability, difficulty, retrievability], i) => ({
+      id: `demo-card-${i + 1}`,
+      slideId: "demo-ml",
+      page,
+      prompt,
+      referenceAnswer,
+      stability,
+      difficulty,
+      retrievability,
+      dueAt: atDayOffset(retrievability > 0.7 ? 3 : -1, 12),
+    }),
+  );
 
   return { course, tasks, slides, cards };
 }

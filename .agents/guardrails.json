@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "protectedReadPaths": [
-    ".env",
-    ".env.local",
-    ".env.*.local",
-    "**/*.pem",
-    "**/*.key"
-  ],
+  "protectedReadPaths": [".env", ".env.local", ".env.*.local", "**/*.pem", "**/*.key"],
   "blockedShellActions": [
     "secret-file-inspection",
     "force-push-to-remote",

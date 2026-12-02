@@ -7,7 +7,8 @@ export interface RoomTransport {
 
 export function createLocalBroadcastTransport(roomCode: string): RoomTransport {
   const channelName = `campuslingo-room-${roomCode}`;
-  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(channelName) : null;
+  const channel =
+    typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(channelName) : null;
 
   return {
     subscribe(onState) {

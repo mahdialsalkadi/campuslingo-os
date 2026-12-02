@@ -54,7 +54,7 @@ function propertyValue(line: string): { key: string; params: string[]; value: st
   const head = line.slice(0, idx);
   const value = line.slice(idx + 1);
   const headParts = head.split(";");
-  return { key: headParts[0].toUpperCase(), params: headParts.slice(1), value };
+  return { key: (headParts[0] ?? head).toUpperCase(), params: headParts.slice(1), value };
 }
 
 export function parseIcs(raw: string): IcalParseResult {
@@ -96,10 +96,18 @@ export function parseIcs(raw: string): IcalParseResult {
     else if (key === "DTSTART") {
       const allDay = params.some((p) => p.toUpperCase().includes("VALUE=DATE"));
       current.start = allDay
-        ? new Date(`${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}T09:00:00Z`).toISOString()
-        : parseIcsDate(value, params.some((p) => p.toUpperCase().startsWith("TZID")));
+        ? new Date(
+            `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}T09:00:00Z`,
+          ).toISOString()
+        : parseIcsDate(
+            value,
+            params.some((p) => p.toUpperCase().startsWith("TZID")),
+          );
     } else if (key === "DTEND") {
-      current.end = parseIcsDate(value, params.some((p) => p.toUpperCase().startsWith("TZID")));
+      current.end = parseIcsDate(
+        value,
+        params.some((p) => p.toUpperCase().startsWith("TZID")),
+      );
     }
   }
 
@@ -114,7 +122,10 @@ const TYPE_PATTERNS: Array<{ type: TaskType; pattern: RegExp }> = [
   { type: "exam", pattern: /\bexam\b|\bfinal\b|\bmidterm\b|\bpeperiksaan\b/i },
   { type: "report", pattern: /\breport\b|\blaporan\b/i },
   { type: "project", pattern: /\bproject\b|\bprojek\b/i },
-  { type: "assignment", pattern: /\bassignment\b|\bhomework\b|\btugasan\b|\bsubmission\b|\bdeadline\b/i },
+  {
+    type: "assignment",
+    pattern: /\bassignment\b|\bhomework\b|\btugasan\b|\bsubmission\b|\bdeadline\b/i,
+  },
 ];
 
 function inferTaskType(summary: string): TaskType {
@@ -128,7 +139,7 @@ function inferWeightPct(title: string, description?: string): number | null {
   const text = `${title} ${description ?? ""}`;
   const pct = /(\d{1,2}(?:\.\d+)?)\s*%/.exec(text);
   if (pct) {
-    const n = Number.parseFloat(pct[1]);
+    const n = Number.parseFloat(pct[1] ?? "");
     if (Number.isFinite(n) && n > 0 && n <= 100) return n;
   }
   return null;

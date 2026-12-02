@@ -1,9 +1,11 @@
 # CampusLingo OS — Architecture (1-Page Map)
 
 ## System Goal
+
 One distraction-free web workspace unifying four student study loops: LMS deadline/slide intake, interactive PDF comprehension, gamified FSRS voice practice (Solo, Co-op Boss, and Versus Arena), and non-cheating assignment coaching.
 
 ## Module Boundaries
+
 1. **Domain Layer (`domain`)**
    - Pure, deterministic TypeScript: data contracts, FSRS scheduling math, `Marks at Risk` risk scoring (`weight * (1 - retrievability) * urgency`), and Co-op/Versus score/HP reducers.
    - Zero framework, browser DOM, or network dependencies. Must be 100% unit-tested.
@@ -18,6 +20,7 @@ One distraction-free web workspace unifying four student study loops: LMS deadli
    - Never imports from `server` (enforced by ESLint). Renders AI-generated visual explanations strictly inside sandboxed iframes.
 
 ## Core Data Flow
+
 1. **Intake:** Moodle iCal / Smart Paste / Slide PDF import (or 1-click Demo Course) populates courses, weighted deadlines, and slide text chunks.
 2. **Risk Loop:** Domain engine combines deadline weight, days remaining, and FSRS retrievability into per-course `Marks at Risk`.
 3. **Comprehension Loop:** Selecting a slide region triggers `/api/explain` (voice script EN/BM + sandboxed SVG/HTML visual) and optionally queues a high-priority FSRS card.

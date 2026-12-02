@@ -40,12 +40,12 @@ describe("smartParseTimeline", () => {
     const { tasks, warnings } = smartParseTimeline(text, NOW);
     expect(warnings).toEqual([]);
     expect(tasks).toHaveLength(3);
-    expect(tasks[0].type).toBe("quiz");
-    expect(tasks[0].weightPct).toBe(15);
-    expect(tasks[1].weightPct).toBe(20);
-    expect(tasks[1].type).toBe("assignment");
-    expect(tasks[2].type).toBe("exam");
-    expect(tasks[2].weightPct).toBe(40);
+    expect(tasks[0]!.type).toBe("quiz");
+    expect(tasks[0]!.weightPct).toBe(15);
+    expect(tasks[1]!.weightPct).toBe(20);
+    expect(tasks[1]!.type).toBe("assignment");
+    expect(tasks[2]!.type).toBe("exam");
+    expect(tasks[2]!.weightPct).toBe(40);
   });
 
   it("warns on lines with task keywords but no date", () => {

@@ -25,10 +25,10 @@ describe("parseIcs", () => {
     const { events, warnings } = parseIcs(SAMPLE);
     expect(warnings).toEqual([]);
     expect(events).toHaveLength(2);
-    expect(events[0].summary).toBe("Quiz 2: Regression (15%)");
-    expect(events[0].description).toContain("weeks 6-8");
-    expect(events[0].start).toBe("2026-12-10T01:00:00.000Z");
-    expect(events[1].start).toBe("2026-12-14T16:00:00.000Z");
+    expect(events[0]!.summary).toBe("Quiz 2: Regression (15%)");
+    expect(events[0]!.description).toContain("weeks 6-8");
+    expect(events[0]!.start).toBe("2026-12-10T01:00:00.000Z");
+    expect(events[1]!.start).toBe("2026-12-14T16:00:00.000Z");
   });
 
   it("unfolds folded lines", () => {
@@ -37,7 +37,7 @@ describe("parseIcs", () => {
       "SUMMARY:Assignment 2 submission\r\n  deadline — 20%",
     );
     const { events } = parseIcs(folded);
-    expect(events[1].summary).toContain("deadline — 20%");
+    expect(events[1]!.summary).toContain("deadline — 20%");
   });
 
   it("rejects non-ics content", () => {
@@ -58,12 +58,12 @@ describe("eventsToTaskDeadlines", () => {
     const { events } = parseIcs(SAMPLE);
     const tasks = eventsToTaskDeadlines(events, "utm-demo", 10);
     expect(tasks).toHaveLength(2);
-    expect(tasks[0].type).toBe("quiz");
-    expect(tasks[0].weightPct).toBe(15);
-    expect(tasks[1].type).toBe("assignment");
-    expect(tasks[1].weightPct).toBe(20);
-    expect(tasks[0].courseId).toBe("utm-demo");
-    expect(tasks[0].completed).toBe(false);
+    expect(tasks[0]!.type).toBe("quiz");
+    expect(tasks[0]!.weightPct).toBe(15);
+    expect(tasks[1]!.type).toBe("assignment");
+    expect(tasks[1]!.weightPct).toBe(20);
+    expect(tasks[0]!.courseId).toBe("utm-demo");
+    expect(tasks[0]!.completed).toBe(false);
   });
 
   it("falls back to default weight when none found", () => {
@@ -72,7 +72,7 @@ describe("eventsToTaskDeadlines", () => {
       "c1",
       12,
     );
-    expect(tasks[0].weightPct).toBe(12);
-    expect(tasks[0].type).toBe("report");
+    expect(tasks[0]!.weightPct).toBe(12);
+    expect(tasks[0]!.type).toBe("report");
   });
 });
