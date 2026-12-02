@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "protectedReadPaths": [
+    ".env",
+    ".env.local",
+    ".env.*.local",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "blockedShellActions": [
+    "secret-file-inspection",
+    "force-push-to-remote",
+    "destructive-working-tree-reset",
+    "recursive-delete-outside-repo"
+  ],
+  "lifecycleChecks": {
+    "beforeFileEdit": "bash .hooks/pre_edit_guard.sh \"$FILE_PATH\"",
+    "afterFileEdit": "bash .hooks/post_edit_format.sh \"$FILE_PATH\"",
+    "beforeSessionStop": "bash .hooks/stop_verify.sh"
+  }
+}

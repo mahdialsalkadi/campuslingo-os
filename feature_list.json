@@ -1,0 +1,128 @@
+{
+  "project": "campuslingo-os",
+  "hackathon": "ILMUcode: Jom Bina (3-7 Dec 2026)",
+  "policy": "Only flip passes to true after automated tests and a live browser/API verification succeed.",
+  "features": [
+    {
+      "id": "F01",
+      "area": "dashboard",
+      "title": "App Shell + 1-Click Live UTM Demo Course",
+      "acceptance": [
+        "Landing page opens with zero login wall and a 1-click Try Live UTM Demo button.",
+        "Demo loads realistic UTM course deadlines with Weight %, linked sample PDF slides, and initial FSRS cards.",
+        "Sidebar switches cleanly across Dashboard, Slide Studio, CampusLingo, and Assignment Coach."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F02",
+      "area": "dashboard",
+      "title": "UTM Moodle iCal & Smart Paste Sync + Slide Import",
+      "acceptance": [
+        "Server route /api/sync/ical parses valid .ics URLs or uploaded .ics files into typed TaskDeadlines.",
+        "Smart Paste parses copied Moodle timeline text into deadlines with editable Weight %.",
+        "Users can import PDF slide decks locally without storing any UTM passwords."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F03",
+      "area": "domain",
+      "title": "Deterministic Marks-at-Risk Engine",
+      "acceptance": [
+        "Computes Marks at Risk from Weight %, FSRS retrievability, and days until deadline.",
+        "Completing a review session updates FSRS stability and visibly reduces Marks at Risk on the Dashboard.",
+        "Unit tests cover overdue, zero-weight, fully-mastered, and urgent high-weight cases."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F04",
+      "area": "slide-studio",
+      "title": "PDF.js Slide Reader + 4-Tool Canvas Notes & Blank Page",
+      "acceptance": [
+        "Renders multi-page PDFs smoothly in browser with page navigation and zoom.",
+        "Supports Highlight, Pen, Sticky Note, and Add Blank Note Page persisted as JSON strokes.",
+        "Annotations survive page switches and reload."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F05",
+      "area": "slide-studio",
+      "title": "Explain This (Voice EN/BM + Sandboxed Interactive SVG/GSAP Visual)",
+      "acceptance": [
+        "Selecting text, snipping a region, or clicking Explain Page calls /api/explain.",
+        "Plays spoken explanation via TTS (EN/BM toggle) with synchronized readable text.",
+        "Renders generated HTML + Inline SVG/GSAP visual inside iframe sandbox=allow-scripts with safe fallback on error.",
+        "Includes 1-click Add to FSRS button."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F06",
+      "area": "campuslingo",
+      "title": "Duolingo-Style Practice Loop (Nodes, Hearts, XP, Streak, Mistakes Inbox, FSRS)",
+      "acceptance": [
+        "Generates structured learning nodes from imported slide text via /api/quiz/generate.",
+        "Tracks Hearts, XP, Streak, Mistakes Inbox, and ts-fsrs card scheduling.",
+        "Mistakes Inbox lets students retry missed questions until cleared."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F07",
+      "area": "campuslingo",
+      "title": "Voice-First Oral Quiz (STT + TTS EN/BM with Text Fallback)",
+      "acceptance": [
+        "Open-ended concept questions support Push/Tap-to-Speak in English (en-MY) and Bahasa Melayu (ms-MY).",
+        "Server route /api/quiz/grade evaluates understanding against source slide text and returns spoken feedback + academic phrasing.",
+        "Text input fallback works identically when microphone is unavailable."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F08",
+      "area": "realtime",
+      "title": "Co-op Study Room (Synced PDF, Annotations, Timer, I'm Lost Ping)",
+      "acceptance": [
+        "Host creates a short room code; a second tab or peer joins with zero login.",
+        "Page changes, canvas annotations, timer state, and I'm Lost pings sync live via Supabase Realtime or BroadcastChannel fallback.",
+        "Includes Fast-Forward Timer button for instant judge demo."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F09",
+      "area": "realtime",
+      "title": "Post-Timer Battle Modes (Co-op Boss & Versus Arena)",
+      "acceptance": [
+        "When study timer hits 00:00, slides lock and all peers enter CampusLingo Raid on the studied pages.",
+        "Co-op Boss mode reduces shared Boss HP on correct answers and offers peer Assist hints on misses.",
+        "Versus Arena mode tracks live per-player speed/accuracy scores and crowns a winner."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F10",
+      "area": "assignment-coach",
+      "title": "Non-Writing Assignment Coach (Breakdown, Slide-Page Pins, Rubric-Gap Check)",
+      "acceptance": [
+        "Breaks an assignment brief into dated milestones before the deadline.",
+        "Pins each requirement to exact page numbers in imported slides that jump directly to Slide Studio.",
+        "Audits a pasted/uploaded student draft against rubric criteria without generating copy-paste solutions."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F11",
+      "area": "deployment",
+      "title": "Production Build & Public Vercel Live URL Verification",
+      "acceptance": [
+        "pnpm typecheck, pnpm lint, pnpm test, and pnpm build all pass with zero errors.",
+        "Public Live URL loads cleanly in incognito browser with Demo Mode and EN/BM toggle working."
+      ],
+      "passes": false
+    }
+  ]
+}
