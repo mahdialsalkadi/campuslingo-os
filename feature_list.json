@@ -12,7 +12,7 @@
         "Demo loads realistic UTM course deadlines with Weight %, linked sample PDF slides, and initial FSRS cards.",
         "Sidebar switches cleanly across Dashboard, Slide Studio, CampusLingo, and Assignment Coach."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F02",
@@ -23,7 +23,7 @@
         "Smart Paste parses copied Moodle timeline text into deadlines with editable Weight %.",
         "Users can import PDF slide decks locally without storing any UTM passwords."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F03",
@@ -34,7 +34,7 @@
         "Completing a review session updates FSRS stability and visibly reduces Marks at Risk on the Dashboard.",
         "Unit tests cover overdue, zero-weight, fully-mastered, and urgent high-weight cases."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F04",

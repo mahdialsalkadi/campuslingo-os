@@ -140,28 +140,36 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initialState, (init) => {
-    if (typeof window === "undefined") return init;
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Restore persisted preferences after mount (never during render) so the
+  // server-rendered landing gate matches the client and hydration stays clean.
+  useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<AppState>;
-        // Never restore the view or stale demo flag; language is a user preference.
-        return { ...init, ...parsed, view: init.view };
+        // Only the language preference survives a reload; the demo is restarted
+        // intentionally via the 1-click landing button.
+        if (parsed.language === "en" || parsed.language === "ms") {
+          dispatch({ type: "SET_LANGUAGE", language: parsed.language });
+        }
       }
     } catch {
       // Ignore corrupted persisted state.
     }
-    return init;
-  });
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ language: state.language }));
     } catch {
       // Storage unavailable; in-memory state still works.
     }
-  }, [state]);
+  }, [state.language, hydrated]);
 
   // Retrievability decays in real time; recompute every 30s so Marks at Risk stays live.
   const [tick, setTick] = useState(0);

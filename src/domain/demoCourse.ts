@@ -146,7 +146,9 @@ export function buildDemoCourse(): DemoCourseData {
       stability,
       difficulty,
       retrievability,
-      dueAt: atDayOffset(retrievability > 0.7 ? 3 : -1, 12),
+      // Weak cards were last reviewed days ago (so live retrievability is genuinely low);
+      // strong cards were reviewed recently.
+      dueAt: atDayOffset(retrievability > 0.7 ? -1 : -3, 12),
     }),
   );
 

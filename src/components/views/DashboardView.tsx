@@ -7,6 +7,7 @@ import { computeMarksAtRisk } from "@/domain/marksAtRisk";
 import { SmartPasteCard } from "@/components/intake/SmartPasteCard";
 import { ICalSyncCard } from "@/components/intake/ICalSyncCard";
 import { SlideImportCard } from "@/components/intake/SlideImportCard";
+import { QuickReviewCard } from "@/components/views/QuickReviewCard";
 
 function severityClasses(severity: "safe" | "warning" | "danger"): string {
   if (severity === "danger") return "bg-red-50 text-red-700";
@@ -44,6 +45,8 @@ export function DashboardView() {
         <ICalSyncCard />
         <SlideImportCard />
       </div>
+
+      <QuickReviewCard />
 
       <section className="rounded-xl border border-slate-200 bg-white p-4" data-testid="risk-table">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
